@@ -2,28 +2,43 @@
 
 import { useEffect, useRef } from "react";
 
+const ITEMS = ".section-head, .split > *, .thirds > *, li, article";
+
 /**
- * Fades content in once as it scrolls into view. Content is visible by default,
- * so it still shows without JavaScript or when the visitor prefers no motion.
+ * Brings each item inside it up into place as it scrolls into view, once.
+ * Everything is visible by default, so it still shows without JavaScript or
+ * when the visitor prefers no motion.
  */
 export default function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < innerHeight) return;
-    el.classList.add("is-waiting");
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        el.classList.remove("is-waiting");
-        io.disconnect();
-      },
-      { rootMargin: "0px 0px -8% 0px" },
+    const root = ref.current;
+    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = [...root.querySelectorAll<HTMLElement>(ITEMS)].filter(
+      (el) => !el.querySelector("li, article") && el.getBoundingClientRect().top > innerHeight,
     );
-    io.observe(el);
-    return () => io.disconnect();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((e) => e.isIntersecting)
+          .forEach((e, i) => {
+            const el = e.target as HTMLElement;
+            el.style.setProperty("--delay", `${i * 90}ms`);
+            el.classList.remove("is-waiting");
+            io.unobserve(el);
+          });
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    items.forEach((el) => {
+      el.classList.add("is-waiting");
+      io.observe(el);
+    });
+    return () => {
+      io.disconnect();
+      items.forEach((el) => el.classList.remove("is-waiting"));
+    };
   }, []);
 
   return (

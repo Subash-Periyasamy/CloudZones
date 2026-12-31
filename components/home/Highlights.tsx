@@ -1,4 +1,5 @@
 import { highlights } from "@/lib/site";
+import CountUp from "../CountUp";
 
 export default function Highlights() {
   return (
@@ -6,7 +7,10 @@ export default function Highlights() {
       <ul className="wrap">
         {highlights.map((h) => (
           <li key={h.label}>
-            <strong>{h.figure}</strong> {h.label}
+            <strong>
+              <CountUp figure={h.figure} />
+            </strong>{" "}
+            {h.label}
           </li>
         ))}
       </ul>

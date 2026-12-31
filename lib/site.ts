@@ -19,8 +19,8 @@ export const formEndpoint = "";
 
 export const nav = [
   { href: "/#about", label: "About" },
-  { href: "/#courses", label: "Courses" },
   { href: "/#internships", label: "Internships" },
+  { href: "/#courses", label: "Courses" },
   { href: "/#services", label: "Services" },
 ];
 
@@ -56,7 +56,7 @@ export const leaders = [
   {
     id: "sandhiya",
     name: "Dr. Sandhiya",
-    role: "Educator and EdTech entrepreneur",
+    role: "",
     photo: "/images/dr-sandhiya.jpg",
     alt: "Dr. Sandhiya seated at a desk with a laptop, wearing a navy blazer",
     short: "Acclaimed educator, industry trainer and EdTech entrepreneur who has mentored thousands of students.",
@@ -79,5 +79,5 @@ export const leaders = [
   },
 ];
 
-export const interests = ["Internship programs", "Courses and training", "IT services", "Something else"] as const;
+export const interests = ["Internship Programs", "Courses & Training", "Services"] as const;
 export type Interest = (typeof interests)[number];

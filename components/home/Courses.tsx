@@ -10,8 +10,11 @@ export default function Courses() {
     <section className="band tint" id="courses">
       <Reveal className="wrap">
         <div className="section-head">
-          <h2>Learn Skills the Industry Needs</h2>
-          <EnquireLink className="button primary" interest="Courses and training">
+          <div>
+            <p className="label">Courses &amp; Training</p>
+            <h2>Learn Skills the Industry Needs</h2>
+          </div>
+          <EnquireLink className="button primary" interest="Courses & Training">
             Enquire About Courses
           </EnquireLink>
         </div>

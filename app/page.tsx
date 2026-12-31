@@ -13,10 +13,10 @@ export default function Home() {
       <Hero />
       <Highlights />
       <About />
-      <Courses />
-      <Internships />
-      <Services />
       <Leadership />
+      <Internships />
+      <Courses />
+      <Services />
       <Contact />
     </>
   );

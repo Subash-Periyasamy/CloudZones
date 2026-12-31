@@ -4,7 +4,7 @@ import Link from "next/link";
 import { leaders } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About us",
+  title: "About Us",
   description: "The vision, mission, promise and leadership behind CloudZones.",
 };
 
@@ -13,6 +13,7 @@ export default function About() {
     <>
       <section className="page-head">
         <div className="wrap">
+          <p className="label">About Us</p>
           <h1>Technology, Training and Growth</h1>
           <p className="lead">
             CloudZones brings IT services and technology education together. We help companies strengthen their products
@@ -65,7 +66,7 @@ export default function About() {
               <Image src={l.photo} alt={l.alt} width={800} height={1000} />
               <div>
                 <h3>{l.name}</h3>
-                <p className="role">{l.role}</p>
+                {l.role && <p className="role">{l.role}</p>}
                 {l.bio.map((p) => (
                   <p key={p}>{p}</p>
                 ))}

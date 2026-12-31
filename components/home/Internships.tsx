@@ -7,9 +7,10 @@ export default function Internships() {
     <section className="band" id="internships">
       <Reveal className="wrap split">
         <div>
+          <p className="label">Internship Programs</p>
           <h2>Gain Real Project Experience</h2>
           <p className="lead">Apply your knowledge to practical tasks and learn how the IT industry works.</p>
-          <EnquireLink className="button primary" interest="Internship programs">
+          <EnquireLink className="button primary" interest="Internship Programs">
             Apply for an Internship
           </EnquireLink>
         </div>

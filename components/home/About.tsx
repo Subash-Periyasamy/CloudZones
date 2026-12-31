@@ -12,15 +12,17 @@ export default function About() {
     <section className="band" id="about">
       <Reveal className="wrap">
         <div className="split">
-          <h2>Technology, Training and Growth</h2>
+          <div>
+            <Link className="label" href="/about/">
+              About Us
+            </Link>
+            <h2>Technology, Training and Growth</h2>
+          </div>
           <div>
             <p className="lead">
               CloudZones brings IT services and technology education together. We help companies strengthen their
               products and help students build practical, job-ready skills.
             </p>
-            <Link className="text-link" href="/about/">
-              Read more about CloudZones
-            </Link>
           </div>
         </div>
         <div className="thirds">

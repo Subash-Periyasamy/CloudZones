@@ -4,11 +4,14 @@ import Reveal from "../Reveal";
 
 export default function Services() {
   return (
-    <section className="band tint" id="services">
+    <section className="band" id="services">
       <Reveal className="wrap">
         <div className="section-head">
-          <h2>IT Solutions for Your Business</h2>
-          <EnquireLink className="button primary" interest="IT services">
+          <div>
+            <p className="label">Services</p>
+            <h2>IT Solutions for Your Business</h2>
+          </div>
+          <EnquireLink className="button primary" interest="Services">
             Discuss Your Project
           </EnquireLink>
         </div>
