@@ -40,8 +40,8 @@ export default function Hero() {
   const visibility = useTransform(p, (v) => (v > 0.42 ? "hidden" : "visible"));
   const sunY = useTransform(p, [0, 1], ["0vh", "-34vh"]);
   const sunScale = useTransform(p, [0, 1], [1, 1.5]);
-  const farY = useTransform(p, [0, 0.8], ["0%", "110%"]);
-  const nearY = useTransform(p, [0, 0.55], ["0%", "110%"]);
+  const farY = useTransform(p, [0, 0.8], ["0%", "180%"]);
+  const nearY = useTransform(p, [0, 0.55], ["0%", "180%"]);
   const planeX = useTransform(p, [0, 0.8], ["0vw", "95vw"]);
   const planeY = useTransform(p, [0, 0.8], ["0vh", "-50vh"]);
 

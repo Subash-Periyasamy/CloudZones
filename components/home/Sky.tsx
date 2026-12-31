@@ -26,13 +26,14 @@ export default function Sky() {
         }
         // "early" sections change colour while still hidden under the course panels.
         const lead = el.hasAttribute("data-sky-early") ? vh * 0.6 : 0;
-        at.push(top - vh - lead);
+        const start = top - vh - lead;
+        at.push(start);
         color.push(color[color.length - 1]);
         if (el.dataset.skyVia) {
-          at.push(top - vh * 0.75 - lead);
+          at.push(start + vh * 0.2);
           color.push(el.dataset.skyVia);
         }
-        at.push(top - vh * 0.5 - lead);
+        at.push(start + vh * 0.45);
         color.push(next);
       });
       setStops({ at, color });
