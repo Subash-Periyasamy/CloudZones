@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Plane from "./Plane";
 import { contact, formEndpoint, interests } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "mail" | "error" | "unconfigured";
@@ -95,6 +96,11 @@ export default function ContactForm() {
       <p className="form-status" role="status">
         {messages[status]}
       </p>
+      {status === "sent" && (
+        <svg className="sent-plane" viewBox="-40 -40 80 80" aria-hidden="true">
+          <Plane />
+        </svg>
+      )}
     </form>
   );
 }

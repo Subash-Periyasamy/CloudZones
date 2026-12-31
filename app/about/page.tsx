@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Cloud from "@/components/Cloud";
 import { leaders } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,6 +13,8 @@ export default function About() {
   return (
     <>
       <section className="page-head">
+        <Cloud shape={0} className="head-cloud a" />
+        <Cloud shape={1} className="head-cloud b" />
         <div className="wrap">
           <h1>Technology, Training and Growth</h1>
           <p className="lead">

@@ -14,8 +14,8 @@ Open `lib/site.ts` and fill in:
 2. `formEndpoint`: a form service URL, so enquiries reach you. Without it, the
    form opens the visitor's email app addressed to `contact.email`.
 
-Course, service and leadership text is in the same file. The remaining text is in
-`app/page.tsx` (home) and `app/about/page.tsx`. Photos are in `public/images`.
+Course, service and leadership text is in the same file. The remaining home page text is in
+`components/home/` (one file per section), and the about page is `app/about/page.tsx`. Photos are in `public/images`.
 
 ## Hosting
 

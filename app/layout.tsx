@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "CloudZones builds reliable IT solutions for growing companies and prepares students for technology careers through practical training, internships and real projects.",
 };
 
-export const viewport: Viewport = { themeColor: "#1c49d8" };
+export const viewport: Viewport = { themeColor: "#ff8a3d" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
