@@ -1,4 +1,10 @@
-import { HeroArt } from "./Art";
+import { courses, services, type Interest } from "@/lib/site";
+import EnquireLink from "../EnquireLink";
+
+const paths: { title: string; items: { id: string; name: string }[]; action: string; interest: Interest }[] = [
+  { title: "For students", items: courses, action: "Apply for an Internship", interest: "Internship programs" },
+  { title: "For companies", items: services, action: "Discuss Your Project", interest: "IT services" },
+];
 
 export default function Hero() {
   return (
@@ -19,7 +25,21 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <HeroArt />
+        <div className="paths">
+          {paths.map((p) => (
+            <div key={p.title}>
+              <h2>{p.title}</h2>
+              <ul>
+                {p.items.map((item) => (
+                  <li key={item.id}>{item.name}</li>
+                ))}
+              </ul>
+              <EnquireLink className="text-link" interest={p.interest}>
+                {p.action}
+              </EnquireLink>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

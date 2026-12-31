@@ -15,55 +15,6 @@ function Bar({ x, y, w, h = 90, fill }: { x: number; y: number; w: number; h?: n
   );
 }
 
-/** Code, a finished task list and the CloudZones server stack. */
-export function HeroArt() {
-  return (
-    <svg className="hero-art" viewBox="0 0 560 460" aria-hidden="true">
-      <rect width="560" height="460" rx="28" fill="#e6eeff" />
-      <rect x="56" y="52" width="370" height="256" rx="16" fill="#fff" />
-      <path d="M56 92V68a16 16 0 0 1 16-16h338a16 16 0 0 1 16 16v24Z" fill={ink} />
-      <g fill="#fff">
-        <circle cx="80" cy="72" r="5" />
-        <circle cx="98" cy="72" r="5" />
-        <circle cx="116" cy="72" r="5" />
-      </g>
-      {[
-        [84, 118, 96, blue], [190, 118, 60, pale],
-        [108, 146, 70, sun], [188, 146, 132, pale],
-        [108, 174, 150, blue], [268, 174, 44, sun],
-        [132, 202, 90, pale], [232, 202, 60, blue],
-        [108, 230, 54, sun],
-      ].map(([x, y, w, f]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width={w} height="12" rx="6" fill={f as string} />
-      ))}
-      <g>
-        <rect x="32" y="262" width="196" height="150" rx="16" fill="#cddcff" />
-        <rect x="32" y="256" width="196" height="150" rx="16" fill="#fff" stroke="#cddcff" strokeWidth="2" />
-        {[0, 1, 2].map((i) => (
-          <g key={i}>
-            <circle cx="62" cy={290 + i * 41} r="13" fill={sun} />
-            <path
-              className="tick"
-              style={{ animationDelay: `${0.4 + i * 0.25}s` }}
-              pathLength="1"
-              d={`M56 ${290.5 + i * 41}l4.5 4.5 8-10`}
-              fill="none"
-              stroke={ink}
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <rect x="88" y={284 + i * 41} width={[112, 84, 100][i]} height="12" rx="6" fill={pale} />
-          </g>
-        ))}
-      </g>
-      <Bar x={352} y={222} w={118} h={62} fill={sun} />
-      <Bar x={300} y={284} w={206} h={62} fill="#fff" />
-      <Bar x={260} y={346} w={272} h={62} fill={blue} />
-    </svg>
-  );
-}
-
 export function CloudArt() {
   return (
     <svg viewBox="0 0 420 390" aria-hidden="true">
