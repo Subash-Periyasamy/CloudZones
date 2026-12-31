@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { leaders } from "@/lib/site";
+import { highlights } from "@/lib/site";
+import CountUp from "../CountUp";
 
 export default function Hero() {
   return (
@@ -20,13 +20,17 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <div className="portraits">
-          {leaders.map((l) => (
-            <figure key={l.id}>
-              <Image src={l.photo} alt={l.alt} width={800} height={1000} priority />
-            </figure>
+        {/* The three bars form the CloudZones logo. */}
+        <ul className="stack" aria-label="Highlights">
+          {highlights.map((h) => (
+            <li key={h.label}>
+              <strong>
+                <CountUp figure={h.figure} />
+              </strong>{" "}
+              {h.label}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
