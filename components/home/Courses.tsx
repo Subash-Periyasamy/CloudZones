@@ -8,15 +8,17 @@ import { AiArt, CloudArt, CodeArt, DevOpsArt } from "./Art";
 
 const art = { cloud: CloudArt, devops: DevOpsArt, ai: AiArt, software: CodeArt } as const;
 
-// Each panel takes 1.5 screens of scrolling: one to slide in, half to rest. Matches .panel in globals.css.
-const STEP = 1.5;
-const TOTAL = courses.length * STEP;
+// In screen heights, matching .panel in globals.css: each card has a slot 1.02 tall,
+// pins after 0.8, and the stack rests for 0.34 at the end.
+const STEP = 1.02;
+const PIN = 0.8;
+const TOTAL = courses.length * STEP + 0.34;
 
 function Panel({ i, p }: { i: number; p: MotionValue<number> }) {
   const c = courses[i];
   const Art = art[c.id as keyof typeof art];
-  const enter = useTransform(p, [(i * STEP) / TOTAL, (i * STEP + 1.1) / TOTAL], [0, 1]);
-  const covered = useTransform(p, [((i + 1) * STEP) / TOTAL, ((i + 1) * STEP + 1) / TOTAL], [1, i === courses.length - 1 ? 1 : 0.9]);
+  const enter = useTransform(p, [(i * STEP) / TOTAL, (i * STEP + PIN + 0.05) / TOTAL], [0, 1]);
+  const covered = useTransform(p, [((i + 1) * STEP) / TOTAL, ((i + 1) * STEP + PIN) / TOTAL], [1, i === courses.length - 1 ? 1 : 0.9]);
   return (
     <li className={`panel ${c.id}`}>
       <motion.div data-m className="panel-face" style={{ scale: covered }}>
