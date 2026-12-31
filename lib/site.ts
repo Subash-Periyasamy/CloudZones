@@ -25,9 +25,9 @@ export const nav = [
 ];
 
 export const highlights = [
-  { count: 1000, figure: "1000+", label: "Students Trained" },
-  { count: 100, figure: "100+", label: "Projects Delivered" },
-  { count: 0, figure: "Placement", label: "Support" },
+  { figure: "1000+", label: "Students Trained" },
+  { figure: "100+", label: "Projects Delivered" },
+  { figure: "Placement", label: "Support" },
 ];
 
 export const internshipPoints = [
@@ -58,7 +58,6 @@ export const leaders = [
     name: "Dr. Sandhiya",
     role: "Educator and EdTech entrepreneur",
     photo: "/images/dr-sandhiya.jpg",
-    cloudPhoto: "/images/dr-sandhiya-cloud.jpg",
     alt: "Dr. Sandhiya seated at a desk with a laptop, wearing a navy blazer",
     short: "Acclaimed educator, industry trainer and EdTech entrepreneur who has mentored thousands of students.",
     bio: [
@@ -71,7 +70,6 @@ export const leaders = [
     name: "Subash P",
     role: "Co-Founder",
     photo: "/images/subash.jpg",
-    cloudPhoto: "/images/subash-cloud.jpg",
     alt: "Subash P smiling, wearing a black suit and white shirt",
     short: "IT professional with over six years of experience, leading operations and business.",
     bio: [

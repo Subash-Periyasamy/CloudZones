@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/gabarito";
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 import Footer from "@/components/Footer";
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
     "CloudZones builds reliable IT solutions for growing companies and prepares students for technology careers through practical training, internships and real projects.",
 };
 
-export const viewport: Viewport = { themeColor: "#ff8a3d" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

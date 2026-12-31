@@ -1,129 +1,123 @@
-"use client";
+const ink = "#101a3d";
+const blue = "#1c49d8";
+const pale = "#bcd2ff";
+const sun = "#ffc226";
 
-import { motion, useTransform, type MotionValue } from "motion/react";
-
-type P = { p: MotionValue<number> };
-
-function Slide({ p, from, at = [0.2, 1], children }: P & { from: [number, number, number?]; at?: [number, number]; children: React.ReactNode }) {
-  const x = useTransform(p, at, [from[0], 0]);
-  const y = useTransform(p, at, [from[1], 0]);
-  const rotate = useTransform(p, at, [from[2] ?? 0, 0]);
+function Bar({ x, y, w, h = 90, fill }: { x: number; y: number; w: number; h?: number; fill: string }) {
+  const mark = fill === blue ? "#fff" : ink;
   return (
-    <motion.g data-m style={{ x, y, rotate }}>
-      {children}
-    </motion.g>
+    <>
+      <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={fill} />
+      <circle cx={x + h * 0.5} cy={y + h / 2} r={h * 0.1} fill={mark} className="light" />
+      <circle cx={x + h * 0.82} cy={y + h / 2} r={h * 0.1} fill={mark} />
+      <rect x={x + w - h * 0.68} y={y + h * 0.44} width={h * 0.3} height={h * 0.12} rx={h * 0.06} fill={mark} />
+    </>
   );
 }
 
-/** Server bars slide in and stack into the CloudZones cloud. */
-export function CloudArt({ p }: P) {
-  const bars = [
-    { x: 150, y: 60, w: 160, f: "#ffc226", from: -420 },
-    { x: 80, y: 150, w: 270, f: "#ffffff", from: 460 },
-    { x: 20, y: 240, w: 380, f: "#a9dcff", from: -240 },
-  ];
+/** Code, a finished task list and the CloudZones server stack. */
+export function HeroArt() {
   return (
-    <svg viewBox="0 0 420 380" aria-hidden="true">
-      {bars.map((b, i) => (
-        <Slide key={b.y} p={p} from={[b.from, 0]} at={[0.15 + i * 0.08, 0.82 + i * 0.08]}>
-          <rect x={b.x} y={b.y} width={b.w} height="90" rx="45" fill={b.f} />
-          <g fill="#101a3d">
-            <circle className="blink" cx={b.x + 46} cy={b.y + 45} r="9" />
-            <circle className="blink b" cx={b.x + 74} cy={b.y + 45} r="9" />
-            <rect x={b.x + b.w - 58} y={b.y + 40} width="26" height="10" rx="5" />
-          </g>
-        </Slide>
+    <svg className="hero-art" viewBox="0 0 560 460" aria-hidden="true">
+      <rect width="560" height="460" rx="28" fill="#e6eeff" />
+      <rect x="56" y="52" width="370" height="256" rx="16" fill="#fff" />
+      <path d="M56 92V68a16 16 0 0 1 16-16h338a16 16 0 0 1 16 16v24Z" fill={ink} />
+      <g fill="#fff">
+        <circle cx="80" cy="72" r="5" />
+        <circle cx="98" cy="72" r="5" />
+        <circle cx="116" cy="72" r="5" />
+      </g>
+      {[
+        [84, 118, 96, blue], [190, 118, 60, pale],
+        [108, 146, 70, sun], [188, 146, 132, pale],
+        [108, 174, 150, blue], [268, 174, 44, sun],
+        [132, 202, 90, pale], [232, 202, 60, blue],
+        [108, 230, 54, sun],
+      ].map(([x, y, w, f]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width={w} height="12" rx="6" fill={f as string} />
       ))}
+      <g>
+        <rect x="32" y="262" width="196" height="150" rx="16" fill="#cddcff" />
+        <rect x="32" y="256" width="196" height="150" rx="16" fill="#fff" stroke="#cddcff" strokeWidth="2" />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <circle cx="62" cy={290 + i * 41} r="13" fill={sun} />
+            <path
+              className="tick"
+              style={{ animationDelay: `${0.4 + i * 0.25}s` }}
+              pathLength="1"
+              d={`M56 ${290.5 + i * 41}l4.5 4.5 8-10`}
+              fill="none"
+              stroke={ink}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <rect x="88" y={284 + i * 41} width={[112, 84, 100][i]} height="12" rx="6" fill={pale} />
+          </g>
+        ))}
+      </g>
+      <Bar x={352} y={222} w={118} h={62} fill={sun} />
+      <Bar x={300} y={284} w={206} h={62} fill="#fff" />
+      <Bar x={260} y={346} w={272} h={62} fill={blue} />
     </svg>
   );
 }
 
-/** The build and release loop, drawn on scroll, with work running round it. */
-export function DevOpsArt({ p }: P) {
-  const loop = "M210 190C160 110 120 80 90 80a110 110 0 0 0 0 220C120 300 160 270 210 190S300 80 330 80a110 110 0 0 1 0 220C300 300 260 270 210 190Z";
-  const pathLength = useTransform(p, [0.2, 1], [0, 1]);
+export function CloudArt() {
   return (
-    <svg viewBox="-40 40 500 300" aria-hidden="true">
-      <path d={loop} fill="none" stroke="#e2582f" strokeWidth="58" />
-      <motion.path data-m d={loop} fill="none" stroke="#101a3d" strokeWidth="58" style={{ pathLength }} />
-      <path d={loop} fill="none" stroke="#fff" strokeWidth="5" strokeDasharray="2 20" strokeLinecap="round" />
-      {[0, 1, 2].map((i) => (
-        <circle key={i} r="17" fill={["#ffc226", "#fff", "#a9dcff"][i]}>
-          <animateMotion dur="7s" begin={`${-i * 2.33}s`} repeatCount="indefinite" path={loop} />
-        </circle>
-      ))}
+    <svg viewBox="0 0 420 390" aria-hidden="true">
+      <Bar x={150} y={60} w={160} fill={sun} />
+      <Bar x={80} y={150} w={270} fill={pale} />
+      <Bar x={20} y={240} w={380} fill={blue} />
+    </svg>
+  );
+}
+
+/** The build and release loop. */
+export function DevOpsArt() {
+  const loop =
+    "M210 190C160 110 120 80 90 80a110 110 0 0 0 0 220C120 300 160 270 210 190S300 80 330 80a110 110 0 0 1 0 220C300 300 260 270 210 190Z";
+  return (
+    <svg viewBox="-50 -5 520 390" aria-hidden="true">
+      <path d={loop} fill="none" stroke={blue} strokeWidth="58" />
+      <path d={loop} fill="none" stroke="#fff" strokeWidth="6" strokeDasharray="2 22" strokeLinecap="round" />
+      <circle cx="90" cy="80" r="21" fill={sun} />
+      <circle cx="330" cy="300" r="21" fill={sun} />
     </svg>
   );
 }
 
 const nodes: [number, number, number][] = [
-  [60, 90, 22], [60, 200, 28], [60, 310, 22],
-  [200, 50, 24], [200, 150, 34], [200, 250, 30], [200, 345, 22],
+  [60, 90, 24], [60, 200, 28], [60, 310, 24],
+  [200, 50, 24], [200, 150, 32], [200, 250, 30], [200, 345, 24],
   [350, 200, 52],
 ];
 const links = [0, 1, 2].flatMap((a) => [3, 4, 5, 6].map((b) => [a, b])).concat([3, 4, 5, 6].map((a) => [a, 7]));
 
-function Link2({ p, i }: P & { i: number }) {
-  const [a, b] = links[i];
-  const s = b === 7 ? 0.6 : 0.25 + (i % 4) * 0.05;
-  const pathLength = useTransform(p, [s, s + 0.35], [0, 1]);
-  return (
-    <motion.path
-      data-m
-      d={`M${nodes[a][0]} ${nodes[a][1]}L${nodes[b][0]} ${nodes[b][1]}`}
-      stroke={b === 7 ? "#ffc226" : "#5d82e8"}
-      strokeWidth={b === 7 ? 7 : 4}
-      style={{ pathLength }}
-    />
-  );
-}
-
-function Node({ p, i }: P & { i: number }) {
-  const s = i < 3 ? 0.1 : i < 7 ? 0.4 : 0.72;
-  const scale = useTransform(p, [s, s + 0.2, s + 0.27], [0, 1.25, 1]);
-  const [x, y, r] = nodes[i];
-  return (
-    <motion.g data-m style={{ scale }}>
-      <circle cx={x} cy={y} r={r} fill={i === 7 ? "#ffc226" : i < 3 ? "#a9dcff" : "#fff"} />
-      {i === 7 && (
-        <path d="M332 200l13 14 25-28" fill="none" stroke="#101a3d" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-      )}
-    </motion.g>
-  );
-}
-
-/** Nodes connect layer by layer until the last one lights up. */
-export function AiArt({ p }: P) {
+export function AiArt() {
   return (
     <svg viewBox="0 0 420 390" aria-hidden="true">
-      {links.map((_, i) => (
-        <Link2 key={i} p={p} i={i} />
+      {links.map(([a, b]) => (
+        <path key={`${a}-${b}`} d={`M${nodes[a][0]} ${nodes[a][1]}L${nodes[b][0]} ${nodes[b][1]}`} stroke={pale} strokeWidth="7" />
       ))}
-      {nodes.map((_, i) => (
-        <Node key={i} p={p} i={i} />
+      {nodes.map(([x, y, r], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill={i === 7 ? sun : blue} />
       ))}
+      <path d="M328 200l15 16 29-32" fill="none" stroke={ink} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/** Scattered code blocks snap together into a program. */
-export function CodeArt({ p }: P) {
-  const rows = [
-    { x: 30, y: 40, w: 230, f: "#1c49d8", from: [-300, -160, -40] },
-    { x: 80, y: 108, w: 130, f: "#fff", from: [260, -220, 50] },
-    { x: 218, y: 108, w: 150, f: "#e2582f", from: [380, -60, -60] },
-    { x: 80, y: 176, w: 250, f: "#101a3d", from: [-360, 60, 30] },
-    { x: 130, y: 244, w: 110, f: "#fff", from: [-200, 240, -70] },
-    { x: 248, y: 244, w: 90, f: "#1c49d8", from: [320, 180, 60] },
-    { x: 30, y: 312, w: 160, f: "#e2582f", from: [-120, 320, 25] },
-  ] as const;
+export function CodeArt() {
+  const rows: [number, number, number, string][] = [
+    [30, 30, 230, blue], [80, 100, 130, pale], [222, 100, 150, sun], [80, 170, 250, blue],
+    [130, 240, 110, sun], [252, 240, 100, pale], [30, 310, 160, blue],
+  ];
   return (
     <svg viewBox="0 0 400 400" aria-hidden="true">
-      {rows.map((r, i) => (
-        <Slide key={i} p={p} from={[r.from[0], r.from[1], r.from[2]]} at={[0.1 + i * 0.04, 0.72 + i * 0.045]}>
-          <rect x={r.x} y={r.y} width={r.w} height="60" rx="18" fill={r.f} />
-          <rect x={r.x + 22} y={r.y + 25} width={r.w - 44} height="10" rx="5" fill={r.f === "#fff" ? "#101a3d" : "#fff"} />
-        </Slide>
+      {rows.map(([x, y, w, f]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width={w} height="56" rx="16" fill={f} />
       ))}
     </svg>
   );

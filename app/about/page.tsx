@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Cloud from "@/components/Cloud";
 import { leaders } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,8 +12,6 @@ export default function About() {
   return (
     <>
       <section className="page-head">
-        <Cloud shape={0} className="head-cloud a" />
-        <Cloud shape={1} className="head-cloud b" />
         <div className="wrap">
           <h1>Technology, Training and Growth</h1>
           <p className="lead">
@@ -51,7 +48,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band sun-band promise">
+      <section className="band tint">
         <div className="wrap split">
           <h2>Our Promise</h2>
           <p className="big">
@@ -60,7 +57,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band sky" id="leadership">
+      <section className="band" id="leadership">
         <div className="wrap profiles">
           <h2>Leadership</h2>
           {leaders.map((l) => (
@@ -78,10 +75,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band night">
+      <section className="band tint">
         <div className="wrap closing">
           <h2>Have a project in mind or want to join a program?</h2>
-          <Link className="button sun" href="/#contact">
+          <Link className="button primary" href="/#contact">
             Send us your enquiry
           </Link>
         </div>
