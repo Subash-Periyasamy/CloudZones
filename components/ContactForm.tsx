@@ -87,7 +87,7 @@ export default function ContactForm() {
       </label>
       <label className="full">
         Message
-        <textarea name="message" rows={5} required />
+        <textarea name="message" rows={4} required />
       </label>
       <button className="button primary" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send Enquiry"}

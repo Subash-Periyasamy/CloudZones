@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const ITEMS = ".section-head, .split > *, .thirds > *, li";
+const ITEMS = ".section-head, .split > *, .thirds > *, #leadership h2, .leaders article > div, li";
 
 /**
  * Brings each item inside it up into place as it scrolls into view, once.
