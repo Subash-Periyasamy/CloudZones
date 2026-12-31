@@ -53,7 +53,7 @@ function Flight({ route, className, size }: { route: Route; className: string; s
         <path ref={path} d={route.d} className="trail" />
         <path d={route.d} className="trail bright" mask={`url(#${mask})`} />
         {route.stops.map(([x, y], i) => (
-          <circle key={y} cx={x} cy={y} r={18 * size} className={i < reached || still ? "stop on" : "stop"} />
+          <circle key={y} cx={x} cy={y} r={18 * size} className={i < reached ? "stop on" : "stop"} />
         ))}
         <g ref={plane} transform={`translate(${last[0]} ${last[1]}) rotate(90) scale(${size})`}>
           <Plane />
