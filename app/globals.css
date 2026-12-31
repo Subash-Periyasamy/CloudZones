@@ -80,6 +80,7 @@ h3 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; }
 .promise .split { align-items: center; }
 .profiles { display: grid; gap: clamp(40px, 6vw, 80px); }
 .profiles article { display: grid; gap: 28px; align-items: center; }
+.profiles img { width: 100%; border-radius: 28px; }
 .profiles h3 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
 .profiles article p:not(.role) { max-width: 38em; }
 .profiles p + p:not(.role) { margin-top: 1em; }
