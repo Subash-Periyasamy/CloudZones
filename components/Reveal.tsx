@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const ITEMS = ".section-head, .split > *, .thirds > *, li, article";
+const ITEMS = ".section-head, .split > *, .thirds > *, li";
 
 /**
  * Brings each item inside it up into place as it scrolls into view, once.
@@ -16,7 +16,7 @@ export default function Reveal({ children, className = "" }: { children: React.R
     const root = ref.current;
     if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const items = [...root.querySelectorAll<HTMLElement>(ITEMS)].filter(
-      (el) => !el.querySelector("li, article") && el.getBoundingClientRect().top > innerHeight,
+      (el) => !el.querySelector("li") && el.getBoundingClientRect().top > innerHeight,
     );
     const io = new IntersectionObserver(
       (entries) => {
