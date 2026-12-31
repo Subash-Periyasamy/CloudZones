@@ -79,5 +79,5 @@ export const leaders = [
   },
 ];
 
-export const interests = ["Internship Programs", "Courses & Training", "Business Idea"] as const;
+export const interests = ["Internship Programs", "Courses & Training", "Business Idea", "Something Else"] as const;
 export type Interest = (typeof interests)[number];
