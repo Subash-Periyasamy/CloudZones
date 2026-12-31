@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { contact, formEndpoint, interests } from "@/lib/site";
+import type { Enquiry } from "./EnquireLink";
 
 type Status = "idle" | "sending" | "sent" | "mail" | "error" | "unconfigured";
 
@@ -16,10 +17,19 @@ const messages: Record<Status, string> = {
 
 export default function ContactForm() {
   const [interest, setInterest] = useState("");
+  const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
   useEffect(() => {
-    const choose = (e: Event) => setInterest((e as CustomEvent<string>).detail);
+    const choose = (e: Event) => {
+      const { interest, topic } = (e as CustomEvent<Enquiry>).detail;
+      setInterest(interest);
+      // Replaces only an untouched starter message, never what the visitor typed.
+      setMessage((now) => {
+        if (now && !/^I would like to know more about [^.]*\.$/.test(now)) return now;
+        return topic ? `I would like to know more about ${topic}.` : "";
+      });
+    };
     window.addEventListener("enquire", choose);
     return () => window.removeEventListener("enquire", choose);
   }, []);
@@ -36,6 +46,7 @@ export default function ContactForm() {
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         setInterest("");
+        setMessage("");
         setStatus("sent");
       } catch {
         setStatus("error");
@@ -74,20 +85,27 @@ export default function ContactForm() {
         Phone
         <input name="phone" type="tel" autoComplete="tel" required />
       </label>
-      <label className="full">
-        Area of interest
-        <select name="interest" required value={interest} onChange={(e) => setInterest(e.target.value)}>
-          <option value="" disabled>
-            Choose one
-          </option>
+      <fieldset className="full">
+        <legend>Area of interest</legend>
+        <div className="chips">
           {interests.map((i) => (
-            <option key={i}>{i}</option>
+            <label key={i}>
+              <input
+                type="radio"
+                name="interest"
+                value={i}
+                required
+                checked={interest === i}
+                onChange={() => setInterest(i)}
+              />
+              {i}
+            </label>
           ))}
-        </select>
-      </label>
+        </div>
+      </fieldset>
       <label className="full">
         Message
-        <textarea name="message" rows={4} required />
+        <textarea name="message" rows={4} required value={message} onChange={(e) => setMessage(e.target.value)} />
       </label>
       <button className="button primary" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send Enquiry"}

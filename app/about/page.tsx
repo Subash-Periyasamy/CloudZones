@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { leaders } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,7 +14,6 @@ export default function About() {
     <>
       <section className="page-head">
         <div className="wrap">
-          <p className="label">About Us</p>
           <h1>Technology, Training and Growth</h1>
           <p className="lead">
             CloudZones brings IT services and technology education together. We help companies strengthen their products
@@ -23,8 +23,8 @@ export default function About() {
       </section>
 
       <section className="band">
-        <div className="wrap statements">
-          <div>
+        <Reveal className="wrap statements">
+          <div className="split" data-reveal>
             <h2>Our Vision</h2>
             <div>
               <p className="big">To empower students and businesses to grow through technology.</p>
@@ -35,7 +35,7 @@ export default function About() {
               </p>
             </div>
           </div>
-          <div>
+          <div className="split" data-reveal>
             <h2>Our Mission</h2>
             <div>
               <p className="big">To deliver practical training and dependable IT solutions that create real value.</p>
@@ -46,25 +46,25 @@ export default function About() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="band tint">
-        <div className="wrap split">
-          <h2>Our Promise</h2>
-          <p className="big">
+        <Reveal className="wrap split">
+          <h2 data-reveal>Our Promise</h2>
+          <p className="big" data-reveal>
             We are committed to learning, innovation, integrity and quality in everything we do.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="band" id="leadership">
-        <div className="wrap profiles">
-          <h2>Leadership</h2>
+        <Reveal className="wrap profiles">
+          <h2 data-reveal>Leadership</h2>
           {leaders.map((l) => (
             <article key={l.id} id={l.id}>
               <Image src={l.photo} alt={l.alt} width={800} height={1000} />
-              <div>
+              <div data-reveal>
                 <h3>{l.name}</h3>
                 {l.role && <p className="role">{l.role}</p>}
                 {l.bio.map((p) => (
@@ -73,16 +73,16 @@ export default function About() {
               </div>
             </article>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <section className="band tint">
-        <div className="wrap closing">
-          <h2>Have a project in mind or want to join a program?</h2>
+        <Reveal className="wrap closing">
+          <h2 data-reveal>Have a project in mind or want to join a program?</h2>
           <Link className="button primary" href="/#contact">
             Send us your enquiry
           </Link>
-        </div>
+        </Reveal>
       </section>
     </>
   );

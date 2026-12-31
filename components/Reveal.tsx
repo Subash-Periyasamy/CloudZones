@@ -2,12 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-const ITEMS = ".section-head, .split > *, .thirds > *, #leadership h2, .leaders article > div, li";
-
 /**
- * Brings each item inside it up into place as it scrolls into view, once.
- * Everything is visible by default, so it still shows without JavaScript or
- * when the visitor prefers no motion.
+ * Brings each [data-reveal] element inside it into place as it scrolls into
+ * view, once. Everything is visible by default, so it still shows without
+ * JavaScript or when the visitor prefers no motion.
  */
 export default function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,8 +13,8 @@ export default function Reveal({ children, className = "" }: { children: React.R
   useEffect(() => {
     const root = ref.current;
     if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const items = [...root.querySelectorAll<HTMLElement>(ITEMS)].filter(
-      (el) => !el.querySelector("li") && el.getBoundingClientRect().top > innerHeight,
+    const items = [...root.querySelectorAll<HTMLElement>("[data-reveal]")].filter(
+      (el) => el.getBoundingClientRect().top > innerHeight,
     );
     const io = new IntersectionObserver(
       (entries) => {
@@ -29,7 +27,7 @@ export default function Reveal({ children, className = "" }: { children: React.R
             io.unobserve(el);
           });
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -8% 0px" },
     );
     items.forEach((el) => {
       el.classList.add("is-waiting");
@@ -42,7 +40,7 @@ export default function Reveal({ children, className = "" }: { children: React.R
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

@@ -2,7 +2,7 @@
  * Everything you are likely to edit lives in this file.
  */
 
-// TODO: fill these in before publishing. While empty, the site shows a [placeholder].
+// TODO: fill these in before publishing. Anything left empty is not shown.
 export const contact = {
   phone: "", // e.g. "+91 00000 00000"
   email: "",
@@ -19,8 +19,8 @@ export const formEndpoint = "";
 
 export const nav = [
   { href: "/#about", label: "About" },
-  { href: "/#internships", label: "Internships" },
   { href: "/#courses", label: "Courses" },
+  { href: "/#internships", label: "Internships" },
   { href: "/#services", label: "Services" },
 ];
 
