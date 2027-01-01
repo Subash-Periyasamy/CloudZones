@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { courses } from "@/lib/site";
+import { courses, youtube } from "@/lib/site";
 import Logo from "./Logo";
+import YouTubeIcon from "./YouTubeIcon";
 
 const groups = [
   { name: "Courses", links: courses.map((c) => ({ href: "/#courses", label: c.name })) },
@@ -11,6 +12,7 @@ const groups = [
       { href: "/#internships", label: "Internships" },
       { href: "/#services", label: "Services" },
       { href: "/#contact", label: "Contact" },
+      { href: youtube.channel, label: "YouTube" },
     ],
   },
 ];
@@ -31,7 +33,14 @@ export default function Footer() {
                 <ul>
                   {g.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href}>{l.label}</Link>
+                      {l.href.startsWith("http") ? (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer">
+                          <YouTubeIcon />
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link href={l.href}>{l.label}</Link>
+                      )}
                     </li>
                   ))}
                 </ul>

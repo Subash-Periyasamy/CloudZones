@@ -84,6 +84,16 @@ export const photos = [
   },
 ];
 
+/** The YouTube channel shown on the home page and in the footer. */
+export const youtube = {
+  name: "TalkToAI",
+  handle: "@krishsanthiya",
+  channel: "https://www.youtube.com/@krishsanthiya",
+  videos: "140",
+  text: "Want to become a Cloud Engineer? Watch tutorials, real-time projects and interview preparation from CloudZones, many of them in Tamil.",
+  topics: ["AWS", "Kubernetes", "DevOps", "Terraform", "Linux", "Python", "Agentic AI", "Next.js", "React", "MERN Stack"],
+};
+
 export const leaders = [
   {
     id: "santhiya",

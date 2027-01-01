@@ -6,6 +6,7 @@ import Hero from "@/components/home/Hero";
 import Internships from "@/components/home/Internships";
 import Leadership from "@/components/home/Leadership";
 import Services from "@/components/home/Services";
+import YouTube from "@/components/home/YouTube";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <Courses />
       <Gallery />
       <Internships />
+      <YouTube />
       <Services />
       <Leadership />
       <Contact />
