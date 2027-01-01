@@ -52,16 +52,48 @@ export const services = [
   { id: "consulting", name: "IT Consulting", text: "Clear technology strategy and guidance" },
 ];
 
+/** `focus` is the part of the photo kept in view when it is cropped: across, then down. */
+export const photos = [
+  {
+    src: "/images/training-session.jpg",
+    alt: "A trainer holding a laptop and smiling while guiding students around a table",
+    width: 1440,
+    height: 1005,
+    focus: "55% 40%",
+  },
+  {
+    src: "/images/internship-group.jpg",
+    alt: "A mentor sketching an idea on paper for a group of students sitting around a laptop",
+    width: 900,
+    height: 1000,
+    focus: "50% 30%",
+  },
+  {
+    src: "/images/classroom-mentor.jpg",
+    alt: "A trainer walking between rows of students who are coding on laptops",
+    width: 1200,
+    height: 675,
+    focus: "42% 50%",
+  },
+  {
+    src: "/images/classroom-practice.jpg",
+    alt: "A classroom of students practising on laptops with a trainer at the front",
+    width: 1200,
+    height: 675,
+    focus: "60% 50%",
+  },
+];
+
 export const leaders = [
   {
-    id: "sandhiya",
-    name: "Dr. Sandhiya",
-    role: "",
-    photo: "/images/dr-sandhiya.jpg",
-    alt: "Dr. Sandhiya seated at a desk with a laptop, wearing a navy blazer",
+    id: "santhiya",
+    name: "Mrs. Santhiya",
+    role: "Founder & CEO",
+    photo: "/images/santhiya.jpg",
+    alt: "Mrs. Santhiya seated at a desk with a laptop, wearing a navy blazer",
     short: "Acclaimed educator, industry trainer and EdTech entrepreneur who has mentored thousands of students.",
     bio: [
-      "Dr. Sandhiya is an acclaimed educator and EdTech entrepreneur who has mentored thousands of students through technology-focused, innovative and transformative programs.",
+      "Mrs. Santhiya is an acclaimed educator and EdTech entrepreneur who has mentored thousands of students through technology-focused, innovative and transformative programs.",
       "Her vision guides CloudZones in its mission to equip the next generation with the skills and confidence to build successful careers at leading technology companies and multinational corporations.",
     ],
   },

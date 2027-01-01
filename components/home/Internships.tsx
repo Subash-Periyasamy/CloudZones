@@ -4,7 +4,7 @@ import Reveal from "../Reveal";
 
 export default function Internships() {
   return (
-    <section className="band" id="internships">
+    <section className="band tint" id="internships">
       <Reveal className="wrap split">
         <div data-reveal>
           <p className="label">Internship Programs</p>

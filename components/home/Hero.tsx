@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { highlights } from "@/lib/site";
 import CountUp from "../CountUp";
 
@@ -6,7 +7,9 @@ export default function Hero() {
     <section className="hero">
       <div className="wrap hero-row">
         <div className="hero-copy">
-          <h1>Build Your Future With CloudZones</h1>
+          <h1>
+            Build Your Future With <span>CloudZones</span>
+          </h1>
           <p className="lead">
             We build reliable IT solutions for growing companies and prepare students for technology careers through
             practical training, internships and real projects.
@@ -19,18 +22,26 @@ export default function Hero() {
               Explore Services
             </a>
           </div>
+          <ul className="figures" aria-label="Highlights">
+            {highlights.map((h) => (
+              <li key={h.label}>
+                <strong>
+                  <CountUp figure={h.figure} />
+                </strong>{" "}
+                {h.label}
+              </li>
+            ))}
+          </ul>
         </div>
-        {/* The three bars form the CloudZones logo. */}
-        <ul className="stack" aria-label="Highlights">
-          {highlights.map((h) => (
-            <li key={h.label}>
-              <strong>
-                <CountUp figure={h.figure} />
-              </strong>{" "}
-              {h.label}
-            </li>
-          ))}
-        </ul>
+        <Image
+          className="photo"
+          src="/images/hero-students.jpg"
+          alt="Illustration of four students working together around a laptop"
+          width={1536}
+          height={1024}
+          preload
+          fetchPriority="high"
+        />
       </div>
     </section>
   );

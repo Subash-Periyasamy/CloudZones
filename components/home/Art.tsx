@@ -1,7 +1,7 @@
-const ink = "#101a3d";
-const blue = "#1c49d8";
-const pale = "#bcd2ff";
-const sun = "#ffc226";
+const ink = "#0b2540";
+const blue = "#005fa8";
+const pale = "#b5daf3";
+const green = "#8cc63f";
 
 function Bar({ x, y, w, h = 90, fill }: { x: number; y: number; w: number; h?: number; fill: string }) {
   const mark = fill === blue ? "#fff" : ink;
@@ -18,7 +18,7 @@ function Bar({ x, y, w, h = 90, fill }: { x: number; y: number; w: number; h?: n
 export function CloudArt() {
   return (
     <svg viewBox="0 0 420 390" aria-hidden="true">
-      <Bar x={150} y={60} w={160} fill={sun} />
+      <Bar x={150} y={60} w={160} fill={green} />
       <Bar x={80} y={150} w={270} fill={pale} />
       <Bar x={20} y={240} w={380} fill={blue} />
     </svg>
@@ -33,8 +33,8 @@ export function DevOpsArt() {
     <svg viewBox="-50 -5 520 390" aria-hidden="true">
       <path className="draw" pathLength="1" d={loop} fill="none" stroke={blue} strokeWidth="58" />
       <path d={loop} fill="none" stroke="#fff" strokeWidth="6" strokeDasharray="2 22" strokeLinecap="round" />
-      <circle cx="90" cy="80" r="21" fill={sun} />
-      <circle cx="330" cy="300" r="21" fill={sun} />
+      <circle cx="90" cy="80" r="21" fill={green} />
+      <circle cx="330" cy="300" r="21" fill={green} />
     </svg>
   );
 }
@@ -53,7 +53,7 @@ export function AiArt() {
         <path className="draw" pathLength="1" key={`${a}-${b}`} d={`M${nodes[a][0]} ${nodes[a][1]}L${nodes[b][0]} ${nodes[b][1]}`} stroke={pale} strokeWidth="7" />
       ))}
       {nodes.map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill={i === 7 ? sun : blue} />
+        <circle key={i} cx={x} cy={y} r={r} fill={i === 7 ? green : blue} />
       ))}
       <path d="M328 200l15 16 29-32" fill="none" stroke={ink} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -62,8 +62,8 @@ export function AiArt() {
 
 export function CodeArt() {
   const rows: [number, number, number, string][] = [
-    [30, 30, 230, blue], [80, 100, 130, pale], [222, 100, 150, sun], [80, 170, 250, blue],
-    [130, 240, 110, sun], [252, 240, 100, pale], [30, 310, 160, blue],
+    [30, 30, 230, blue], [80, 100, 130, pale], [222, 100, 150, green], [80, 170, 250, blue],
+    [130, 240, 110, green], [252, 240, 100, pale], [30, 310, 160, blue],
   ];
   return (
     <svg viewBox="0 0 400 400" aria-hidden="true">

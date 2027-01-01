@@ -11,7 +11,7 @@ export default function Services() {
           <p className="label">Services</p>
           <h2>IT Solutions for Your Business</h2>
           <p className="lead">We help companies strengthen their products and take their businesses to the next level.</p>
-          <EnquireLink className="button sun" interest="Business Idea">
+          <EnquireLink className="button green" interest="Business Idea">
             Discuss Your Project
           </EnquireLink>
         </div>

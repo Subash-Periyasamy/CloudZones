@@ -17,7 +17,7 @@ const groups = [
 
 export default function Footer() {
   return (
-    <footer className="footer navy">
+    <footer className="footer">
       <div className="wrap">
         <div className="footer-row">
           <div>
